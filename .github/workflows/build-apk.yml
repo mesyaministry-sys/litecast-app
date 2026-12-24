@@ -17,6 +17,7 @@ jobs:
         run: |
           unzip -o "*.zip"
           sed -i 's/8.7.3/8.13.2/g; s/2.0.21/2.3.21/g' LiteCast-Android/build.gradle.kts
+          sed -i '/kotlinOptions {/,/}/d' LiteCast-Android/app/build.gradle.kts
           sed -i 's/setDefaultScale(config.outputWidth, config.outputHeight)/setScale(45f, 8f)/g' LiteCast-Android/app/src/main/java/com/litecast/streamer/ScreenStreamService.kt
 
       - name: Set up JDK 17
